@@ -1,0 +1,32 @@
+// Made by tools/hardware.mjs from hardware/connections.json. Do not edit by hand.
+#pragma once
+constexpr int PIN_CAM_XCLK = 15;
+constexpr int PIN_CAM_SIOD = 4;
+constexpr int PIN_CAM_SIOC = 5;
+constexpr int PIN_CAM_Y2 = 11;
+constexpr int PIN_CAM_Y3 = 9;
+constexpr int PIN_CAM_Y4 = 8;
+constexpr int PIN_CAM_Y5 = 10;
+constexpr int PIN_CAM_Y6 = 12;
+constexpr int PIN_CAM_Y7 = 18;
+constexpr int PIN_CAM_Y8 = 17;
+constexpr int PIN_CAM_Y9 = 16;
+constexpr int PIN_CAM_VSYNC = 6;
+constexpr int PIN_CAM_HREF = 7;
+constexpr int PIN_CAM_PCLK = 13;
+constexpr int PIN_I2C_SDA = 1;
+constexpr int PIN_I2C_SCL = 2;
+constexpr int PIN_MIC_SCK = 41;
+constexpr int PIN_MIC_WS = 42;
+constexpr int PIN_MIC_SD = 40;
+constexpr int PIN_SPK_BCLK = 47;
+constexpr int PIN_SPK_LRC = 21;
+constexpr int PIN_SPK_DIN = 14;
+constexpr int PIN_SERVO_OE = 38;
+constexpr int PIN_SERVO_POWER = 39;
+constexpr int PIN_STREAM_LED = 48;
+constexpr uint8_t ADDR_PCA9685 = 0x40;
+constexpr uint8_t ADDR_INA226 = 0x41;
+constexpr uint8_t ADDR_BMI270 = 0x68;
+constexpr uint8_t ADDR_VEML7700 = 0x10;
+constexpr uint8_t ADDR_VL53L1X = 0x29;

@@ -1,0 +1,34 @@
+{
+  "note": "Every wire in the prototype. tools/hardware.mjs checks this file and makes pins.h, connections.csv and docs/circuit.svg from it.",
+  "mcu": "ESP32-S3-WROOM-1-N16R8 (16 MB flash, 8 MB octal PSRAM)",
+  "i2c": [
+    { "part": "PCA9685 servo driver", "address": "0x40", "note": "A0-A5 low" },
+    { "part": "INA226 power monitor", "address": "0x41", "note": "A0 tied to VS. The default 0x40 clashes with the PCA9685" },
+    { "part": "BMI270 motion sensor", "address": "0x68", "note": "SDO low" },
+    { "part": "VEML7700 light sensor", "address": "0x10", "note": "fixed" },
+    { "part": "VL53L1X distance sensor", "address": "0x29", "note": "default" }
+  ],
+  "gpio": [
+    { "name": "CAM_XCLK", "pin": 15, "to": "OV2640 XCLK" }, { "name": "CAM_SIOD", "pin": 4, "to": "OV2640 SDA" }, { "name": "CAM_SIOC", "pin": 5, "to": "OV2640 SCL" },
+    { "name": "CAM_Y2", "pin": 11, "to": "OV2640 D0" }, { "name": "CAM_Y3", "pin": 9, "to": "OV2640 D1" }, { "name": "CAM_Y4", "pin": 8, "to": "OV2640 D2" }, { "name": "CAM_Y5", "pin": 10, "to": "OV2640 D3" },
+    { "name": "CAM_Y6", "pin": 12, "to": "OV2640 D4" }, { "name": "CAM_Y7", "pin": 18, "to": "OV2640 D5" }, { "name": "CAM_Y8", "pin": 17, "to": "OV2640 D6" }, { "name": "CAM_Y9", "pin": 16, "to": "OV2640 D7" },
+    { "name": "CAM_VSYNC", "pin": 6, "to": "OV2640 VSYNC" }, { "name": "CAM_HREF", "pin": 7, "to": "OV2640 HREF" }, { "name": "CAM_PCLK", "pin": 13, "to": "OV2640 PCLK" },
+    { "name": "I2C_SDA", "pin": 1, "to": "SDA of all five I2C parts, 4.7k to 3.3 V" }, { "name": "I2C_SCL", "pin": 2, "to": "SCL of all five I2C parts, 4.7k to 3.3 V" },
+    { "name": "MIC_SCK", "pin": 41, "to": "ICS-43434 SCK" }, { "name": "MIC_WS", "pin": 42, "to": "ICS-43434 WS" }, { "name": "MIC_SD", "pin": 40, "to": "ICS-43434 SD" },
+    { "name": "SPK_BCLK", "pin": 47, "to": "MAX98357A BCLK" }, { "name": "SPK_LRC", "pin": 21, "to": "MAX98357A LRC" }, { "name": "SPK_DIN", "pin": 14, "to": "MAX98357A DIN" },
+    { "name": "SERVO_OE", "pin": 38, "to": "PCA9685 OE, 10k to 3.3 V so servos stay off at power-up" }, { "name": "SERVO_POWER", "pin": 39, "to": "enable pin of the 6 V servo regulator, 100k to ground" },
+    { "name": "STREAM_LED", "pin": 48, "to": "red LED through 330 ohm. On whenever the camera or microphone is on" },
+    { "name": "USB_DM", "pin": 19, "to": "USB-C D-" }, { "name": "USB_DP", "pin": 20, "to": "USB-C D+" }
+  ],
+  "servos": ["front left yaw", "front left lift", "front right yaw", "front right lift", "middle left yaw", "middle left lift", "middle right yaw", "middle right lift", "rear left yaw", "rear left lift", "rear right yaw", "rear right lift", "solar petals"],
+  "power": [
+    { "from": "Four 5 V 1.2 W panels in SERIES (20 V, 0.24 A)", "to": "BQ24650 VIN", "why": "The charger steps voltage down, so its input must be above the 8.4 V battery. Panels in parallel give only 5 V and would never charge it" },
+    { "from": "BQ24650 BAT", "to": "2S Li-ion pack with protection and balancing board", "why": "7.4 V, 2500 mAh, 18.5 Wh" },
+    { "from": "Pack +", "to": "5 A fuse, switch, then INA226 shunt (10 milliohm)", "why": "All current is measured" },
+    { "from": "INA226 output", "to": "6 V 5 A buck regulator (servos), 1000 uF at the PCA9685", "why": "Servo current peaks must not brown out the ESP32" },
+    { "from": "INA226 output", "to": "3.3 V 1 A buck regulator (ESP32, sensors, camera)", "why": "Separate from the servo supply" },
+    { "from": "6 V rail", "to": "MAX98357A VIN through its own 5 V regulator", "why": "The amplifier's limit is 5.5 V" },
+    { "from": "All grounds", "to": "One star point at the battery negative", "why": "Keeps servo noise out of the audio and sensors" }
+  ],
+  "budget": { "servo_stall_A": 0.7, "servo_moving_A": 0.22, "servos_loaded_at_once": 6, "servos_swinging_at_once": 6, "regulator_A": 5 }
+}

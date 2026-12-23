@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RockBot X simulator</title>
+<meta name="description" content="Drive a small six-legged robot that folds into a rock, finds a quiet sunny place and charges itself.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 24 8 12l8-6 9 5 4 13z' fill='%23b5673a'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="3D view of the robot. Drive with W A S D."></canvas>
+<header><h1>RockBot X</h1><p id="state" role="status">Loading</p></header>
+<section id="panel" aria-label="Robot status">
+  <dl><div><dt>Battery</dt><dd><i id="bat"><b></b></i><span id="batt"></span></dd></div><div><dt>Power</dt><dd id="pow"></dd></div><div><dt>Sunlight</dt><dd id="sun"></dd></div><div><dt>Nearest person</dt><dd id="near"></dd></div></dl>
+  <label for="clock">Time <output id="time"></output></label><input id="clock" type="range" min="0" max="23.99" step="0.01">
+  <div class="row"><button id="map" aria-pressed="false">Quiet map</button><button id="top" aria-pressed="false">From above</button><button id="drain">Drain battery</button></div>
+</section>
+<figure id="live"><figcaption id="livet">Live view</figcaption><p id="off" hidden>Camera and microphone off</p></figure>
+<nav id="modes" aria-label="What the robot does"><button data-m="manual">Drive</button><button data-m="auto">Automatic</button><button data-m="seek">Find a quiet spot</button><button data-m="open">Open panels</button><button data-m="rock">Fold into a rock</button></nav>
+<div id="pad" aria-hidden="true"><button data-k="KeyW">W</button><button data-k="KeyA">A</button><button data-k="KeyS">S</button><button data-k="KeyD">D</button></div>
+<p id="scale">Robot drawn 4x larger and 12x faster. A full day takes 9 minutes.</p>
+<noscript>This simulator needs JavaScript.</noscript>
+<script type="module" src="main.js"></script>
+</body>
+</html>

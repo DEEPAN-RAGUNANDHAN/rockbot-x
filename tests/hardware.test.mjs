@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { check } from '../tools/hardware.mjs';
+const H = () => JSON.parse(readFileSync(new URL('../hardware/connections.json', import.meta.url), 'utf8'));
+test('the wiring has no clashes', () => assert.deepEqual(check(H()).bad, []));
+test('the check finds a pin used twice', () => { const h = H(); h.gpio[1].pin = h.gpio[0].pin; assert.equal(check(h).bad.length, 1); });
+test('the check finds the address clash in the first draft', () => { const h = H(); h.i2c.find(d => d.part.startsWith('INA226')).address = '0x40'; assert.match(check(h).bad[0], /0x40/); });
+test('the check finds a pin the memory needs', () => { const h = H(); h.gpio[0].pin = 36; assert.match(check(h).bad[0], /PSRAM/); });
+test('pins.h matches the wiring list', () => { const p = readFileSync(new URL('../firmware/include/pins.h', import.meta.url), 'utf8'); for (const g of H().gpio.filter(g => !g.name.startsWith('USB'))) assert.ok(p.includes(`PIN_${g.name} = ${g.pin};`), g.name); });

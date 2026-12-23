@@ -1,0 +1,21 @@
+Item,Part,What it does,Qty,Note
+1,ESP32-S3-WROOM-1-N16R8,Main computer with Wi-Fi,1,Needs the 8 MB PSRAM version for camera frames
+2,PCA9685,16-channel servo driver,1,13 channels used
+3,BQ24650,Solar battery charger (2S Li-ion),1,Panels must be in series
+4,INA226,Battery voltage and current,1,Set to address 0x41
+5,BMI270,Motion and tilt,1,
+6,VEML7700,Sunlight level,1,Faces up between the petals
+7,VL53L1X,Distance ahead up to 4 m,1,
+8,OV2640,Camera,1,"Largest picture 1600 x 1200. Not 1080p; streams at 640 x 480"
+9,ICS-43434,Microphone,1,
+10,MAX98357A,Speaker amplifier,1,5 V supply
+11,MG90S,Leg servos,12,"2.2 kg cm at 6 V. Servos this small do not reach the 5 to 7 kg cm in the first draft"
+12,MG90S,Petal servo,1,
+13,5 V 1.2 W solar panel,Petals,4,Wired in series
+14,2S Li-ion pack 2500 mAh,Battery,1,With protection and balancing
+15,6 V 5 A buck regulator,Servo power,1,With enable pin
+16,3.3 V 1 A buck regulator,Electronics power,1,
+17,5 V 0.5 A regulator,Speaker amplifier power,1,
+18,Red LED and 330 ohm resistor,Camera-on light,1,Visible from outside
+19,5 A fuse and switch,Battery safety,1,
+20,"Shell, chassis and legs",3D printed,1 set,Not designed yet

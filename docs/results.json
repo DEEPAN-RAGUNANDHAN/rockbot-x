@@ -1,0 +1,139 @@
+{
+ "note": "Averages per simulated day over 60 runs of 10 days each. The test days use random seeds that training never saw.",
+ "policies": {
+  "random": {
+   "explored": 4.4489,
+   "disturbed": 0.1517,
+   "opened": 7.2983,
+   "flat": 7.965,
+   "in": 5.4807,
+   "out": 38.3422,
+   "walked": 794.5044
+  },
+  "rule": {
+   "explored": 1.7303,
+   "disturbed": 0.1717,
+   "opened": 8.3187,
+   "flat": 0,
+   "in": 10.8371,
+   "out": 11.2621,
+   "walked": 159.1056
+  },
+  "learned": {
+   "explored": 2.0879,
+   "disturbed": 0.2267,
+   "opened": 8.0828,
+   "flat": 0,
+   "in": 12.274,
+   "out": 13.1651,
+   "walked": 206.8934
+  }
+ },
+ "spots": {
+  "nearest": {
+   "explored": 1.831,
+   "disturbed": 11.82,
+   "opened": 8.4435,
+   "flat": 0,
+   "in": 10.8442,
+   "out": 11.749,
+   "walked": 168.2233
+  },
+  "quiet": {
+   "explored": 2.0879,
+   "disturbed": 0.2267,
+   "opened": 8.0828,
+   "flat": 0,
+   "in": 12.274,
+   "out": 13.1651,
+   "walked": 206.8934
+  }
+ },
+ "gait": {
+  "speed": 0.0538,
+  "margin": 0.0092,
+  "torque": 0.1056,
+  "torqueMargin": 2.0424,
+  "slip": 0.0018,
+  "maxTurn": 0.6529,
+  "mass": 0.56,
+  "turning": {
+   "speed": 0,
+   "margin": 0.021,
+   "torque": 0.1056,
+   "torqueMargin": 2.0424,
+   "slip": 0.0018
+  }
+ },
+ "states": 960,
+ "keptRound": 3,
+ "unvisited": 577,
+ "curve": [
+  {
+   "round": 1,
+   "score": 2.0312,
+   "explored": 2.0312,
+   "disturbed": 0.2925,
+   "opened": 8.2484,
+   "flat": 0,
+   "in": 11.9952,
+   "out": 12.9181,
+   "walked": 200.2
+  },
+  {
+   "round": 2,
+   "score": 1.7251,
+   "explored": 1.7251,
+   "disturbed": 0.1925,
+   "opened": 8.149,
+   "flat": 0,
+   "in": 11.3396,
+   "out": 12.2746,
+   "walked": 194.0221
+  },
+  {
+   "round": 3,
+   "score": 2.0887,
+   "explored": 2.0887,
+   "disturbed": 0.25,
+   "opened": 8.0548,
+   "flat": 0,
+   "in": 12.2467,
+   "out": 13.1648,
+   "walked": 207.306
+  },
+  {
+   "round": 4,
+   "score": 1.983,
+   "explored": 1.983,
+   "disturbed": 0.2725,
+   "opened": 8.071,
+   "flat": 0,
+   "in": 11.8005,
+   "out": 12.7247,
+   "walked": 198.4519
+  },
+  {
+   "round": 5,
+   "score": 1.9779,
+   "explored": 1.9779,
+   "disturbed": 0.18,
+   "opened": 8.057,
+   "flat": 0,
+   "in": 11.8194,
+   "out": 12.7478,
+   "walked": 199.2872
+  },
+  {
+   "round": 6,
+   "score": 2.0346,
+   "explored": 2.0346,
+   "disturbed": 0.21,
+   "opened": 8.1456,
+   "flat": 0,
+   "in": 12.2539,
+   "out": 13.1733,
+   "walked": 208.5809
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 830" font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="#1d2b33"><rect width="1440" height="830" fill="#fff"/><text x="40" y="46" font-size="26" font-weight="700">RockBot X: circuit connections</text>
+<text x="40" y="72" font-size="14.5">Orange = power, blue = I2C, purple = audio, green = camera, black = control. All grounds meet at the battery negative.</text>
+<rect x="40" y="100" width="230" height="88" rx="8" fill="#fdf0d5" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="52" y="124" font-weight="700" font-size="16">Solar petals</text>
+<text x="52" y="146" font-size="13.5">4 x 5 V 1.2 W, in series</text>
+<text x="52" y="165" font-size="13.5">20 V at 0.24 A</text>
+<rect x="330" y="100" width="200" height="88" rx="8" fill="#fbe3cf" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="342" y="124" font-weight="700" font-size="16">BQ24650 charger</text>
+<text x="342" y="146" font-size="13.5">Input 20 V</text>
+<text x="342" y="165" font-size="13.5">Charges 2S to 8.4 V</text>
+<rect x="590" y="100" width="220" height="88" rx="8" fill="#fbe3cf" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="602" y="124" font-weight="700" font-size="16">2S Li-ion battery</text>
+<text x="602" y="146" font-size="13.5">7.4 V 2500 mAh</text>
+<text x="602" y="165" font-size="13.5">Protection + balancing</text>
+<rect x="870" y="100" width="210" height="88" rx="8" fill="#fbe3cf" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="882" y="124" font-weight="700" font-size="16">Fuse, switch, INA226</text>
+<text x="882" y="146" font-size="13.5">5 A fuse, 10 mohm shunt</text>
+<text x="882" y="165" font-size="13.5">I2C 0x41</text>
+<rect x="1150" y="100" width="210" height="88" rx="8" fill="#fbe3cf" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="1162" y="124" font-weight="700" font-size="16">6 V 5 A regulator</text>
+<text x="1162" y="146" font-size="13.5">Enable: GPIO39</text>
+<text x="1162" y="165" font-size="13.5">1000 uF at the driver</text>
+<rect x="1150" y="220" width="210" height="70" rx="8" fill="#fbe3cf" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="1162" y="244" font-weight="700" font-size="16">3.3 V 1 A regulator</text>
+<text x="1162" y="266" font-size="13.5">ESP32, sensors, camera</text>
+<rect x="1150" y="640" width="210" height="70" rx="8" fill="#fbe3cf" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="1162" y="664" font-weight="700" font-size="16">5 V regulator</text>
+<text x="1162" y="686" font-size="13.5">Speaker amplifier only</text>
+<polyline points="270,144 330,144" fill="none" stroke="#c2410c" stroke-width="3"/>
+<polyline points="530,144 590,144" fill="none" stroke="#c2410c" stroke-width="3"/>
+<polyline points="810,144 870,144" fill="none" stroke="#c2410c" stroke-width="3"/>
+<polyline points="1080,144 1150,144" fill="none" stroke="#c2410c" stroke-width="3"/>
+<text x="1092" y="136" font-size="13" fill="#c2410c" font-weight="600">7.4 V</text>
+<polyline points="1114,144 1114,255 1150,255" fill="none" stroke="#c2410c" stroke-width="3"/>
+<polyline points="1360,144 1400,144 1400,675 1360,675" fill="none" stroke="#c2410c" stroke-width="3"/>
+<text x="1370" y="136" font-size="13" fill="#c2410c" font-weight="600">6 V</text>
+<rect x="560" y="300" width="290" height="440" rx="8" fill="#dcebf2" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="572" y="324" font-weight="700" font-size="16">ESP32-S3-WROOM-1-N16R8</text>
+<text x="572" y="346" font-size="13.5">Wi-Fi, 8 MB PSRAM</text>
+<text x="572" y="365" font-size="13.5">GPIO35-37: kept free (PSRAM)</text>
+<text x="572" y="384" font-size="13.5">GPIO0, 3, 45, 46: kept free (boot)</text>
+<text x="572" y="403" font-size="13.5">USB-C: GPIO19 D-, GPIO20 D+</text>
+<text x="572" y="422" font-size="13.5">Camera-on LED: GPIO48 + 330 ohm</text>
+<polyline points="1150,275 1000,275 1000,330 850,330" fill="none" stroke="#c2410c" stroke-width="3"/>
+<text x="1010" y="268" font-size="13" fill="#c2410c" font-weight="600">3.3 V</text>
+<rect x="40" y="212" width="250" height="66" rx="8" fill="#e3f1f6" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="52" y="236" font-weight="700" font-size="16">PCA9685 servo driver</text>
+<text x="52" y="258" font-size="13.5">I2C 0x40</text>
+<polyline points="290,245 410,245 410,440 560,440" fill="none" stroke="#0f6b8f" stroke-width="3"/>
+<rect x="40" y="290" width="250" height="66" rx="8" fill="#e3f1f6" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="52" y="314" font-weight="700" font-size="16">INA226 power monitor</text>
+<text x="52" y="336" font-size="13.5">I2C 0x41</text>
+<polyline points="290,323 410,323 410,440 560,440" fill="none" stroke="#0f6b8f" stroke-width="3"/>
+<rect x="40" y="368" width="250" height="66" rx="8" fill="#e3f1f6" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="52" y="392" font-weight="700" font-size="16">BMI270 motion sensor</text>
+<text x="52" y="414" font-size="13.5">I2C 0x68</text>
+<polyline points="290,401 410,401 410,440 560,440" fill="none" stroke="#0f6b8f" stroke-width="3"/>
+<rect x="40" y="446" width="250" height="66" rx="8" fill="#e3f1f6" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="52" y="470" font-weight="700" font-size="16">VEML7700 light sensor</text>
+<text x="52" y="492" font-size="13.5">I2C 0x10</text>
+<polyline points="290,479 410,479 410,440 560,440" fill="none" stroke="#0f6b8f" stroke-width="3"/>
+<rect x="40" y="524" width="250" height="66" rx="8" fill="#e3f1f6" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="52" y="548" font-weight="700" font-size="16">VL53L1X distance sensor</text>
+<text x="52" y="570" font-size="13.5">I2C 0x29</text>
+<polyline points="290,557 410,557 410,440 560,440" fill="none" stroke="#0f6b8f" stroke-width="3"/>
+<text x="425" y="414" font-size="13" fill="#0f6b8f" font-weight="600">SDA GPIO1</text>
+<text x="425" y="432" font-size="13" fill="#0f6b8f" font-weight="600">SCL GPIO2</text>
+<text x="425" y="460" font-size="13" fill="#0f6b8f">4.7k pull-ups to 3.3 V</text>
+<rect x="40" y="640" width="330" height="140" rx="8" fill="#ddf0e4" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="52" y="664" font-weight="700" font-size="16">OV2640 camera</text>
+<text x="52" y="686" font-size="13.5">XCLK 15  SDA 4  SCL 5</text>
+<text x="52" y="705" font-size="13.5">VSYNC 6  HREF 7  PCLK 13</text>
+<text x="52" y="724" font-size="13.5">D0-D3: 11, 9, 8, 10</text>
+<text x="52" y="743" font-size="13.5">D4-D7: 12, 18, 17, 16</text>
+<polyline points="370,700 560,700" fill="none" stroke="#26734d" stroke-width="3"/>
+<text x="415" y="692" font-size="13" fill="#26734d" font-weight="600">14 GPIO lines</text>
+<rect x="960" y="380" width="250" height="96" rx="8" fill="#e3f1f6" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="972" y="404" font-weight="700" font-size="16">PCA9685 servo driver</text>
+<text x="972" y="426" font-size="13.5">I2C 0x40</text>
+<text x="972" y="445" font-size="13.5">Off switch (OE): GPIO38</text>
+<polyline points="850,428 960,428" fill="none" stroke="#0f6b8f" stroke-width="3"/>
+<text x="868" y="420" font-size="13" fill="#0f6b8f" font-weight="600">I2C + OE</text>
+<polyline points="1400,400 1210,400" fill="none" stroke="#c2410c" stroke-width="3"/>
+<rect x="960" y="500" width="250" height="74" rx="8" fill="#eef0ee" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="972" y="524" font-weight="700" font-size="16">12 leg servos, 1 petal servo</text>
+<text x="972" y="546" font-size="13.5">Channels 0-11 legs, 12 petals</text>
+<polyline points="1085,476 1085,500" fill="none" stroke="#1d2b33" stroke-width="3"/>
+<rect x="960" y="610" width="150" height="96" rx="8" fill="#ebe2f7" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="972" y="634" font-weight="700" font-size="16">MAX98357A</text>
+<text x="972" y="656" font-size="13.5">BCLK 47  LRC 21</text>
+<text x="972" y="675" font-size="13.5">DIN 14</text>
+<polyline points="850,650 960,650" fill="none" stroke="#6d3fb3" stroke-width="3"/>
+<text x="868" y="642" font-size="13" fill="#6d3fb3" font-weight="600">Speaker</text>
+<polyline points="1150,675 1110,675" fill="none" stroke="#c2410c" stroke-width="3"/>
+<rect x="960" y="725" width="230" height="74" rx="8" fill="#ebe2f7" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="972" y="749" font-weight="700" font-size="16">ICS-43434 microphone</text>
+<text x="972" y="771" font-size="13.5">SCK 41  WS 42  SD 40</text>
+<polyline points="850,715 905,715 905,762 960,762" fill="none" stroke="#6d3fb3" stroke-width="3"/>
+<text x="868" y="707" font-size="13" fill="#6d3fb3" font-weight="600">Mic</text></svg>

@@ -1,0 +1,1 @@
+{ "name": "rockbot-x", "private": true, "type": "module", "license": "MIT", "scripts": { "train": "node tools/train.mjs", "test": "node --test tests/" } }

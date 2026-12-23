@@ -1,0 +1,5 @@
+node_modules/
+firmware/.pio/
+firmware/include/secrets.h
+firmware/test_host/test
+*.exe
